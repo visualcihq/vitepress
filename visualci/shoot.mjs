@@ -30,7 +30,7 @@ const base = browsers.length > 1 ? path.join(outDir, browserName) : outDir;
 for (const width of widths) for (const mode of modes) {
   const phone = width < 600;
   const ctx = await browser.newContext({
-    viewport: { width, height: phone ? 844 : 900 }, deviceScaleFactor: phone ? 2 : 1,
+    viewport: { width, height: phone ? 844 : 900 }, deviceScaleFactor: 1,
     isMobile: phone && browserName !== 'firefox', hasTouch: phone, reducedMotion: 'reduce', colorScheme: mode,
   });
   await ctx.addInitScript(() => { let s = 42; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647; });
