@@ -1,6 +1,8 @@
 // Screenshots pages of a static site build for VisualCI.
 // usage: node shoot-static.mjs <site dir> <out dir> <pages.json>
-// pages.json: [{"name": "guide/markdown", "path": "/guide/markdown"}, ...]
+// pages.json: [{"name": "guide/markdown", "path": "/guide/markdown", "widths": [1440]}, ...]
+// ("widths" is optional: it limits a page to some of the widths, e.g. for a page too long
+// for a phone screenshot: WebKit can't take one over 32767 px)
 // Each page: full-page screenshots at 1440 (desktop) and 390 (phone) wide, light and dark
 // (the site follows prefers-color-scheme). Only the local build loads; animations are off,
 // Math.random and the clock are fixed, so two runs of the same commit give the same images.
@@ -37,7 +39,8 @@ for (const width of widths) for (const mode of modes) {
   await ctx.route('**/*', r => r.request().url().startsWith(origin) ? r.continue() : r.abort());
   await ctx.clock.install({ time: new Date('2030-01-15T15:00:00Z') });
   const page = await ctx.newPage();
-  for (const { name, path: p } of pages) {
+  for (const { name, path: p, widths: only } of pages) {
+    if (only && !only.includes(width)) continue;
     try {
       await page.goto(origin + p, { waitUntil: 'networkidle' });
       await page.addStyleTag({ content: `*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}${hide ? `${hide}{visibility:hidden!important}` : ''}` });

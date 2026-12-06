@@ -2,13 +2,13 @@
  {"name": "home", "path": "/"},
  {"name": "guide/what-is-vitepress", "path": "/guide/what-is-vitepress"},
  {"name": "guide/getting-started", "path": "/guide/getting-started"},
- {"name": "guide/markdown", "path": "/guide/markdown"},
+ {"name": "guide/markdown", "path": "/guide/markdown", "widths": [1440]},
  {"name": "reference/default-theme-home-page", "path": "/reference/default-theme-home-page"},
  {"name": "reference/default-theme-badge", "path": "/reference/default-theme-badge"},
  {"name": "reference/default-theme-team-page", "path": "/reference/default-theme-team-page"},
  {"name": "reference/site-config", "path": "/reference/site-config"},
  {"name": "fa/home", "path": "/fa/"},
- {"name": "fa/guide/markdown", "path": "/fa/guide/markdown"},
+ {"name": "fa/guide/markdown", "path": "/fa/guide/markdown", "widths": [1440]},
  {"name": "zh/home", "path": "/zh/"},
  {"name": "404", "path": "/does-not-exist"}
 ]
