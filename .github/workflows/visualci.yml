@@ -1,0 +1,35 @@
+name: VisualCI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+      - name: Build VitePress and its docs site
+        run: pnpm exec tsdown && pnpm docs:build:only
+      - name: Install Playwright (Chromium and WebKit)
+        working-directory: visualci
+        run: npm ci && npx playwright install --with-deps chromium webkit
+      - name: Screenshot the docs site
+        run: node visualci/shoot.mjs docs/.vitepress/dist visualci-out visualci/pages.json
+        env:
+          BROWSERS: chromium,webkit
+      - uses: DocSpring/visualci/clients/github-action@v0.2.33
+        with:
+          token: ${{ secrets.VISUALCI_TOKEN }}
+          upload: visualci-out

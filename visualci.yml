@@ -1,0 +1,6 @@
+# The gallery shows the docs pages in Chromium, desktop and phone, light and dark.
+# Review covers both browsers (chromium/ and webkit/).
+gallery:
+  groups:
+    - name: VitePress docs
+      include: ["chromium/**"]
